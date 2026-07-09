@@ -1,0 +1,63 @@
+{
+  "entities": {
+    "ClientExpediente": {
+      "title": "ClientExpediente",
+      "description": "Un expediente de cliente registrado por un asesor",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "nombreCompleto": { "type": "string" },
+        "telefonoCelular": { "type": "string" },
+        "correoElectronico": { "type": "string" },
+        "curp": { "type": "string" },
+        "nss": { "type": "string" },
+        "oficinaServicio": { "type": "string" },
+        "status": { "type": "string" },
+        "advisorEmail": { "type": "string" },
+        "registrationDate": { "type": "string" },
+        "fechaIngreso": { "type": "string" },
+        "tramiteFinanciar": { "type": "string" },
+        "mesAnioCobro": { "type": "string" },
+        "domicilio": { "type": "string" },
+        "notes": { "type": "string" }
+      },
+      "required": ["id", "nombreCompleto", "oficinaServicio", "status", "advisorEmail", "registrationDate"]
+    },
+    "Advisor": {
+      "title": "Advisor",
+      "description": "Un asesor registrado en la plataforma",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "name": { "type": "string" },
+        "sucursal": { "type": "string" },
+        "registrationDate": { "type": "string" }
+      },
+      "required": ["email", "name", "registrationDate"]
+    },
+    "AdvisorCreds": {
+      "title": "AdvisorCreds",
+      "description": "Credenciales de ingreso encriptadas o seguras",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "password": { "type": "string" }
+      },
+      "required": ["email", "password"]
+    }
+  },
+  "firestore": {
+    "/clients/{clientId}": {
+      "schema": "#/entities/ClientExpediente",
+      "description": "Expedientes de los clientes"
+    },
+    "/advisors/{advisorEmail}": {
+      "schema": "#/entities/Advisor",
+      "description": "Perfiles de los asesores"
+    },
+    "/credentials/{credentialId}": {
+      "schema": "#/entities/AdvisorCreds",
+      "description": "Contraseñas de los asesores"
+    }
+  }
+}
